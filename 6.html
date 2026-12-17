@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+    body{
+        text-align: center;
+        background-color: lightblue;
+    }
+    input,button{
+        padding: 8px;
+        font-size: 20px;
+        margin: 5px;
+    }
+    button{
+        background-color: lightyellow;
+        border: none;
+    }
+    #result{
+        font-size: 25px;
+    }
+</style>
+<body>
+    <h1>Simple Calculator</h1>
+    <input type="number" id="a" placeholder="First Number">
+    <input type="number" id="b" placeholder="Second Number">
+    <br>
+    <br>
+    <button onclick="cal('+')">Sum</button>
+    <button onclick="cal('-')">Difference</button>
+    <button onclick="cal('*')">Product</button>
+    <button onclick="cal('/')">Quotient</button>
+    <button onclick="cal('%')">Remainder</button>
+    <button onclick="cal('**')">Power</button>
+    <button onclick="cal('sqrt')">Square Root</button>
+    <button onclick="cal('square')">Square</button>
+    <p id="result">Result:</p>
+    <script>
+        function cal(op){
+            var a = +document.getElementById("a").value;
+            var b = +document.getElementById("b").value;
+            var r;
+            switch(op){
+                case '+': r = a+b;break;
+                case '-': r = a-b;break;
+                case '*': r = a*b;break;
+                case '/': r = b==0 ? "Cannot divide by Zero" : a/b;break;
+                case '%': r = b==0 ? "Cannot divide by Zero" : a%b;break;
+                case '**': r = a**b;break;
+                case 'sqrt': r = a<0 ? "Cannot find Sqrt" : Math.sqrt(a);break;
+                case 'square': r = a*a;break;
+            }
+            document.getElementById("result").innerHTML = "Result: " + r;
+        }
+    </script>
+</body>
+</html>
